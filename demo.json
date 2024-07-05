@@ -1,0 +1,7 @@
+{
+  "service": "app",
+  "port": 3000,
+  "healthPath": "/api/health",
+  "needsDb": true,
+  "stack": "node"
+}
