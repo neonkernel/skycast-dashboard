@@ -55,3 +55,59 @@ const generateHourly = () => {
     0.1, 0.2, 0.4, 0.5, 0.4, 0.3, 0.2, 0.1, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.2, 0.1, 0, 0, 0,
   ];
+  const icons = ['01d', '02d', '03d', '04d', '09d', '10d', '01n', '02n', '03n'];
+
+  return temps.map((temp, i) => ({
+    dt: NOW + i * HOUR,
+    temperature: temp + (Math.random() - 0.5) * 2,
+    feelsLike: temp - 1.2,
+    humidity: 55 + Math.round(Math.random() * 20),
+    windSpeed: 3 + Math.random() * 5,
+    pop: pops[i],
+    conditions: [{
+      id: 800,
+      main: pops[i] > 0.3 ? 'Rain' : 'Clouds',
+      description: pops[i] > 0.3 ? 'light rain' : 'scattered clouds',
+      icon: icons[i % icons.length],
+    }],
+  }));
+};
+
+// Generate 7-day daily forecasts
+const generateDaily = () => {
+  const days = [
+    { min: 13, max: 21, pop: 0.1, uvi: 4, summary: 'Partly cloudy with mild temperatures' },
+    { min: 11, max: 19, pop: 0.4, uvi: 3, summary: 'Chance of afternoon showers' },
+    { min: 10, max: 17, pop: 0.7, uvi: 2, summary: 'Rainy day, carry an umbrella' },
+    { min: 12, max: 20, pop: 0.2, uvi: 5, summary: 'Clearing skies through the day' },
+    { min: 14, max: 23, pop: 0.0, uvi: 6, summary: 'Sunny and warm' },
+    { min: 15, max: 24, pop: 0.0, uvi: 7, summary: 'Beautiful sunny day' },
+    { min: 13, max: 22, pop: 0.2, uvi: 5, summary: 'Mostly sunny, slight breeze' },
+  ];
+
+  return days.map((d, i) => ({
+    dt: NOW + i * 24 * HOUR,
+    tempMin: d.min,
+    tempMax: d.max,
+    humidity: 55 + i * 3,
+    windSpeed: 3 + i * 0.5,
+    pop: d.pop,
+    uvIndex: d.uvi,
+    conditions: [{
+      id: d.pop > 0.5 ? 500 : d.pop > 0.2 ? 802 : 800,
+      main: d.pop > 0.5 ? 'Rain' : d.pop > 0.2 ? 'Clouds' : 'Clear',
+      description: d.pop > 0.5 ? 'moderate rain' : d.pop > 0.2 ? 'scattered clouds' : 'clear sky',
+      icon: d.pop > 0.5 ? '10d' : d.pop > 0.2 ? '03d' : '01d',
+    }],
+    summary: d.summary,
+  }));
+};
+
+export const MOCK_FORECAST: WeatherForecast = {
+  city: 'New York',
+  country: 'US',
+  coordinates: { lat: 40.7128, lon: -74.006 },
+  hourly: generateHourly(),
+  daily: generateDaily(),
+  fetchedAt: Date.now(),
+};
