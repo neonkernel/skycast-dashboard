@@ -164,3 +164,4 @@ skycast-dashboard/
 ## 📜 License
 
 MIT © 2024 SkyCast Contributors
+
