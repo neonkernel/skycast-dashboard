@@ -32,3 +32,37 @@ function StatCard({ icon, label, value, subValue }: {
 
 function windDescription(speed: number): string {
   if (speed < 0.5) return 'Calm';
+  if (speed < 3.3) return 'Light breeze';
+  if (speed < 7.9) return 'Moderate breeze';
+  if (speed < 13.8) return 'Strong breeze';
+  return 'Gale';
+}
+
+function visibilityLabel(metres: number): string {
+  if (metres >= 10000) return 'Excellent';
+  if (metres >= 5000) return 'Good';
+  if (metres >= 1000) return 'Moderate';
+  return 'Poor';
+}
+
+export default function WeatherStats({ weather }: Props) {
+  const windDir = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][
+    Math.round(weather.windDeg / 45) % 8
+  ];
+
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 h-full">
+      <StatCard
+        icon={<Wind className="w-5 h-5 text-sky-400" />}
+        label="Wind"
+        value={`${(weather.windSpeed * 3.6).toFixed(1)} km/h`}
+        subValue={`${windDir} · ${windDescription(weather.windSpeed)}`}
+      />
+      <StatCard
+        icon={<Droplets className="w-5 h-5 text-blue-400" />}
+        label="Humidity"
+        value={`${weather.humidity}%`}
+        subValue={weather.humidity > 70 ? 'High' : weather.humidity > 40 ? 'Comfortable' : 'Low'}
+      />
+      <StatCard
+        icon={<Gauge className="w-5 h-5 text-purple-400" />}
