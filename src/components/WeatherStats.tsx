@@ -66,3 +66,36 @@ export default function WeatherStats({ weather }: Props) {
       />
       <StatCard
         icon={<Gauge className="w-5 h-5 text-purple-400" />}
+        label="Pressure"
+        value={`${weather.pressure} hPa`}
+        subValue={weather.pressure > 1013 ? 'High pressure' : 'Low pressure'}
+      />
+      <StatCard
+        icon={<Eye className="w-5 h-5 text-teal-400" />}
+        label="Visibility"
+        value={`${(weather.visibility / 1000).toFixed(1)} km`}
+        subValue={visibilityLabel(weather.visibility)}
+      />
+      <StatCard
+        icon={<Sun className="w-5 h-5 text-yellow-400" />}
+        label="UV Index"
+        value={weather.uvIndex.toString()}
+        subValue={
+          weather.uvIndex <= 2 ? 'Low' :
+          weather.uvIndex <= 5 ? 'Moderate' :
+          weather.uvIndex <= 7 ? 'High' : 'Very High'
+        }
+      />
+      <StatCard
+        icon={<Cloud className="w-5 h-5 text-gray-300" />}
+        label="Cloud Cover"
+        value={`${weather.cloudiness}%`}
+        subValue={
+          weather.cloudiness < 25 ? 'Clear' :
+          weather.cloudiness < 50 ? 'Partly cloudy' :
+          weather.cloudiness < 75 ? 'Mostly cloudy' : 'Overcast'
+        }
+      />
+    </div>
+  );
+}
