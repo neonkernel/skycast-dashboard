@@ -66,3 +66,69 @@ export default function HourlyChart({ forecast }: Props) {
         borderColor: 'rgba(147, 197, 253, 0.6)',
         backgroundColor: 'rgba(59, 130, 246, 0.15)',
         fill: true,
+        tension: 0.4,
+        pointRadius: 0,
+        borderDash: [4, 4],
+        yAxisID: 'y1',
+      },
+    ],
+  };
+
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index' as const, intersect: false },
+    plugins: {
+      legend: {
+        labels: { color: 'rgba(255,255,255,0.7)', font: { size: 12 } },
+      },
+      tooltip: {
+        backgroundColor: 'rgba(12,31,63,0.95)',
+        borderColor: 'rgba(96,165,250,0.3)',
+        borderWidth: 1,
+        titleColor: '#93c5fd',
+        bodyColor: '#fff',
+        callbacks: {
+          label: (ctx: { dataset: { label?: string }; parsed: { y: number } }) => {
+            if (ctx.dataset.label?.includes('Temp')) return `  ${ctx.parsed.y}°C`;
+            return `  ${ctx.parsed.y}% chance of rain`;
+          },
+        },
+      },
+    },
+    scales: {
+      x: {
+        grid: { color: 'rgba(255,255,255,0.05)' },
+        ticks: { color: 'rgba(255,255,255,0.5)', font: { size: 11 } },
+      },
+      y: {
+        type: 'linear' as const,
+        position: 'left' as const,
+        grid: { color: 'rgba(255,255,255,0.05)' },
+        ticks: {
+          color: 'rgba(255,255,255,0.5)',
+          font: { size: 11 },
+          callback: (v: string | number) => `${v}°`,
+        },
+      },
+      y1: {
+        type: 'linear' as const,
+        position: 'right' as const,
+        min: 0,
+        max: 100,
+        grid: { drawOnChartArea: false },
+        ticks: {
+          color: 'rgba(147,197,253,0.5)',
+          font: { size: 11 },
+          callback: (v: string | number) => `${v}%`,
+        },
+      },
+    },
+  };
+
+  return (
+    <div style={{ height: 240 }}>
+      <Line data={data} options={options} />
+    </div>
+  );
+}
