@@ -95,3 +95,4 @@ export default function CurrentWeatherCard({ weather }: Props) {
     </div>
   );
 }
+
